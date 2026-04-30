@@ -1,34 +1,5 @@
-import { useState } from "react";
-
-const TransactionTable = () => {
-  const data = [
-    {
-      id: 1,
-      name: "Netflix",
-      amount: 15.99,
-      date: "2024-06-01",
-      category: "Entertainment",
-      type: "expense"
-    },
-    {
-      id: 2,
-      name: "Spotify",
-      amount: 9.99,
-      date: "2024-06-02",
-      category: "Entertainment",
-      type: "expense"
-    },
-    {
-      id: 3,
-      name: "Salario",
-      amount: 2000.00,
-      date: "2024-06-02",
-      category: "Basic",
-      type: "income"
-    }
-  ];
-
-  const [transactions] = useState(data);
+const TransactionTable = ({ transactions }) => {
+  
 
   const colorClasses = {
     income: "text-green-500",

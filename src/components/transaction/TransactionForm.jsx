@@ -1,14 +1,20 @@
-const TransactionForm = ({ onSubmit }) => {
+import { categories } from "../../utils/categories";
+
+const TransactionForm = ({ onAddTransaction }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     const formData = new FormData(e.target);
+
     const transaction = {
+      id: Date.now(),
       date: formData.get('date'),
-      description: formData.get('description'),
+      name: formData.get('name'),
       amount: parseFloat(formData.get('amount')),
+      category: formData.get('category'),
       type: formData.get('type'),
     };
-    onSubmit(transaction);
+
+    onAddTransaction(transaction);
     e.target.reset();
   };
 
@@ -24,10 +30,10 @@ const TransactionForm = ({ onSubmit }) => {
         />
       </div>
       <div className="mb-4">
-        <label className="block text-gray-700">Descripción</label>
+        <label className="block text-gray-700">Nombre</label>
         <input
           type="text"
-          name="description"
+          name="name"
           required
           className="w-full px-3 py-2 border rounded"
         />
@@ -43,10 +49,20 @@ const TransactionForm = ({ onSubmit }) => {
         />
       </div>
       <div className="mb-4">
+        <label className="block text-gray-700">Categoría</label>
+        <select name="category" required className="w-full px-3 py-2 border rounded">
+          {categories.map((category) => (
+            <option key={category} value={category}>
+              {category}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="mb-4">
         <label className="block text-gray-700">Tipo</label>
         <select name="type" required className="w-full px-3 py-2 border rounded">
-          <option value="ingreso">Ingreso</option>
-          <option value="gasto">Gasto</option>
+          <option value="income">Ingreso</option>
+          <option value="expense">Gasto</option>
         </select>
       </div>
       <button
